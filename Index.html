@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Punkteboard</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background: #222;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+h1 {
+    margin: 0;
+    font-size: 22px;
+}
+.board-selector button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.board-selector button.active {
+    background: #f1c40f;
+    color: #000;
+}
+.main {
+    padding: 20px;
+}
+.board {
+    display: none;
+    margin-top: 10px;
+}
+.board.active {
+    display: block;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+.cell, .cat-header {
+    border-radius: 6px;
+    text-align: center;
+    padding: 12px 6px;
+}
+.cat-header {
+    background: #2980b9;
+    font-weight: bold;
+}
+.cell {
+    background: #34495e;
+    font-size: 20px;
+    cursor: pointer;
+}
+.cell.used {
+    background: #2c3e50;
+    opacity: 0.5;
+}
+.scoreboard {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.player {
+    background: #222;
+    padding: 10px 12px;
+    border-radius: 6px;
+    min-width: 140px;
+}
+.player-name {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.score {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+.player button {
+    margin: 2px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+.player button.add {
+    background: #27ae60;
+    color: #fff;
+}
+.player button.sub {
+    background: #c0392b;
+    color: #fff;
+}
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal {
+    background: #1e272e;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+}
+.modal h2 {
+    margin-top: 0;
+}
+.modal .question {
+    margin: 10px 0 15px;
+    font-size: 18px;
+}
+.modal .answer {
+    margin: 10px 0;
+    padding: 10px;
+    background: #2f3640;
+    border-radius: 4px;
+    display: none;
+}
+.modal-buttons {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.modal-buttons button {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.modal-buttons .show-answer {
+    background: #8e44ad;
+    color: #fff;
+}
+.modal-buttons .close {
+    background: #7f8c8d;
+    color: #fff;
+}
+.modal-buttons .assign {
+    background: #27ae60;
+    color: #fff;
+}
+.small {
+    font-size: 11px;
+    color: #ccc;
+    margin-top: 4px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz Punkteboard – Spielleiter-Ansicht</h1>
+  <div class="board-selector">
+<button class="board-btn active" data-board="board0">Board 1 – 100–500</button><button class="board-btn " data-board="board1">Board 2 – 600–1000</button>
+  </div>
+</header>
+<div class="main">
+  <p>• Klicke auf ein Punktefeld, um die Frage zu öffnen.<br>
+  • Mit „Antwort anzeigen“ kannst du auflösen.<br>
+  • Mit „Punkte an Spieler“ oder den +/− Buttons unten kannst du Punkte vergeben.</p>
+<div class="board active" id="board0">
+<div class="grid">
+<div class="cat-header">Fußball</div>
+<div class="cat-header">Geografie</div>
+<div class="cat-header">Games</div>
+<div class="cat-header">Wissen</div>
+<div class="cat-header">Allgemein</div>
+<div class="cell" id="board0_Fußball_100" data-board="board0" data-category="Fußball" data-points="100" data-question="Wer gewann die WM 2014?" data-answer="Deutschland">100</div>
+<div class="cell" id="board0_Geografie_100" data-board="board0" data-category="Geografie" data-points="100" data-question="Was ist die Hauptstadt von Italien?" data-answer="Rom">100</div>
+<div class="cell" id="board0_Games_100" data-board="board0" data-category="Games" data-points="100" data-question="Wie heißt die virtuelle Währung in Fortnite?" data-answer="V-Bucks">100</div>
+<div class="cell" id="board0_Wissen_100" data-board="board0" data-category="Wissen" data-points="100" data-question="Wie viele Planeten hat unser Sonnensystem?" data-answer="8">100</div>
+<div class="cell" id="board0_Allgemein_100" data-board="board0" data-category="Allgemein" data-points="100" data-question="Wer schrieb „Romeo und Julia“?" data-answer="William Shakespeare">100</div>
+<div class="cell" id="board0_Fußball_200" data-board="board0" data-category="Fußball" data-points="200" data-question="Wer ist Rekordtorschütze der Champions League?" data-answer="Cristiano Ronaldo">200</div>
+<div class="cell" id="board0_Geografie_200" data-board="board0" data-category="Geografie" data-points="200" data-question="Welcher Kontinent ist der flächenmäßig größte?" data-answer="Asien">200</div>
+<div class="cell" id="board0_Games_200" data-board="board0" data-category="Games" data-points="200" data-question="Wie heißt der Held aus „The Legend of Zelda“?" data-answer="Link">200</div>
+<div class="cell" id="board0_Wissen_200" data-board="board0" data-category="Wissen" data-points="200" data-question="Welches chemische Element hat das Symbol O?" data-answer="Sauerstoff">200</div>
+<div class="cell" id="board0_Allgemein_200" data-board="board0" data-category="Allgemein" data-points="200" data-question="Welche Farbe entsteht aus Blau und Gelb?" data-answer="Grün">200</div>
+<div class="cell" id="board0_Fußball_300" data-board="board0" data-category="Fußball" data-points="300" data-question="Welcher Verein wird „Die Fohlen“ genannt?" data-answer="Borussia Mönchengladbach">300</div>
+<div class="cell" id="board0_Geografie_300" data-board="board0" data-category="Geografie" data-points="300" data-question="Welches Land hat die größte Bevölkerung Europas?" data-answer="Deutschland">300</div>
+<div class="cell" id="board0_Games_300" data-board="board0" data-category="Games" data-points="300" data-question="Welches Unternehmen produziert die PlayStation?" data-answer="Sony">300</div>
+<div class="cell" id="board0_Wissen_300" data-board="board0" data-category="Wissen" data-points="300" data-question="Wie viele Knochen hat ein erwachsener Mensch ungefähr?" data-answer="206">300</div>
+<div class="cell" id="board0_Allgemein_300" data-board="board0" data-category="Allgemein" data-points="300" data-question="In welchem Jahr wurde die Berliner Mauer gebaut?" data-answer="1961">300</div>
+<div class="cell" id="board0_Fußball_400" data-board="board0" data-category="Fußball" data-points="400" data-question="Welcher Spieler hat die meisten Champions-League-Titel gewonnen?" data-answer="Cristiano Ronaldo">400</div>
+<div class="cell" id="board0_Geografie_400" data-board="board0" data-category="Geografie" data-points="400" data-question="In welchen zwei Ländern liegt der Mount Everest?" data-answer="Nepal und China (Tibet)">400</div>
+<div class="cell" id="board0_Games_400" data-board="board0" data-category="Games" data-points="400" data-question="Welches Studio hat „Elden Ring“ entwickelt?" data-answer="FromSoftware">400</div>
+<div class="cell" id="board0_Wissen_400" data-board="board0" data-category="Wissen" data-points="400" data-question="Welche Tiergruppe gilt als direkte Nachfahren der Dinosaurier?" data-answer="Die Vögel">400</div>
+<div class="cell" id="board0_Allgemein_400" data-board="board0" data-category="Allgemein" data-points="400" data-question="Wie heißt das größte Kunstmuseum der Welt?" data-answer="Der Louvre">400</div>
+<div class="cell" id="board0_Fußball_500" data-board="board0" data-category="Fußball" data-points="500" data-question="Welche Nation hat sich für jede bisherige WM qualifiziert?" data-answer="Brasilien">500</div>
+<div class="cell" id="board0_Geografie_500" data-board="board0" data-category="Geografie" data-points="500" data-question="Wie heißt der längste Gebirgszug der Welt?" data-answer="Die Anden">500</div>
+<div class="cell" id="board0_Games_500" data-board="board0" data-category="Games" data-points="500" data-question="Welches Open-World-Rollenspiel gewann 2015 viele „Game of the Year“-Awards?" data-answer="The Witcher 3: Wild Hunt">500</div>
+<div class="cell" id="board0_Wissen_500" data-board="board0" data-category="Wissen" data-points="500" data-question="Wie nennt man die wissenschaftliche Lehre von der Entstehung und Entwicklung des Universums?" data-answer="Kosmologie">500</div>
+<div class="cell" id="board0_Allgemein_500" data-board="board0" data-category="Allgemein" data-points="500" data-question="Wie lautet die berühmte Formel für die Energie-Masse-Beziehung?" data-answer="E = mc²">500</div>
+</div>
+</div>
+<div class="board " id="board1">
+<div class="grid">
+<div class="cat-header">Fußball</div>
+<div class="cat-header">Geografie</div>
+<div class="cat-header">Games</div>
+<div class="cat-header">Wissen</div>
+<div class="cat-header">Allgemein</div>
+<div class="cell" id="board1_Fußball_600" data-board="board1" data-category="Fußball" data-points="600" data-question="Wie viele Spieler stehen pro Team gleichzeitig auf dem Platz?" data-answer="11">600</div>
+<div class="cell" id="board1_Geografie_600" data-board="board1" data-category="Geografie" data-points="600" data-question="Wie heißt der längste Fluss der Welt (laut heutiger Messung)?" data-answer="Der Nil">600</div>
+<div class="cell" id="board1_Games_600" data-board="board1" data-category="Games" data-points="600" data-question="Wie heißt der grüne Gegner in Minecraft, der explodiert?" data-answer="Creeper">600</div>
+<div class="cell" id="board1_Wissen_600" data-board="board1" data-category="Wissen" data-points="600" data-question="Wie viele Sekunden hat eine Stunde?" data-answer="3600">600</div>
+<div class="cell" id="board1_Allgemein_600" data-board="board1" data-category="Allgemein" data-points="600" data-question="Wie heißt die Währung der Schweiz?" data-answer="Schweizer Franken (CHF)">600</div>
+<div class="cell" id="board1_Fußball_700" data-board="board1" data-category="Fußball" data-points="700" data-question="Welcher Verein gewann 1993 die erste Champions-League-Saison?" data-answer="Olympique Marseille">700</div>
+<div class="cell" id="board1_Geografie_700" data-board="board1" data-category="Geografie" data-points="700" data-question="Welches Land hat die meisten Zeitzonen (inklusive Überseegebiete)?" data-answer="Frankreich">700</div>
+<div class="cell" id="board1_Games_700" data-board="board1" data-category="Games" data-points="700" data-question="Welches Studio ist für die Soulsborne-Reihe bekannt?" data-answer="FromSoftware">700</div>
+<div class="cell" id="board1_Wissen_700" data-board="board1" data-category="Wissen" data-points="700" data-question="Welche Blutgruppe ist am seltensten weltweit?" data-answer="AB negativ">700</div>
+<div class="cell" id="board1_Allgemein_700" data-board="board1" data-category="Allgemein" data-points="700" data-question="Wer malte „Das letzte Abendmahl“?" data-answer="Leonardo da Vinci">700</div>
+<div class="cell" id="board1_Fußball_800" data-board="board1" data-category="Fußball" data-points="800" data-question="Welcher Torwart stellte den Bundesliga-Rekord mit 1275 Minuten ohne Gegentor auf?" data-answer="Timo Hildebrand">800</div>
+<div class="cell" id="board1_Geografie_800" data-board="board1" data-category="Geografie" data-points="800" data-question="Welche Weltstadt liegt zugleich in Europa und Asien?" data-answer="Istanbul">800</div>
+<div class="cell" id="board1_Games_800" data-board="board1" data-category="Games" data-points="800" data-question="Wie lautet der bürgerliche Name von Solid Snake?" data-answer="David">800</div>
+<div class="cell" id="board1_Wissen_800" data-board="board1" data-category="Wissen" data-points="800" data-question="Wie lautet der wissenschaftliche Name des modernen Menschen?" data-answer="Homo sapiens">800</div>
+<div class="cell" id="board1_Allgemein_800" data-board="board1" data-category="Allgemein" data-points="800" data-question="Nenne eine der ältesten noch gesprochenen Sprachen der Welt." data-answer="Zum Beispiel: Tamil oder Hebräisch">800</div>
+<div class="cell" id="board1_Fußball_900" data-board="board1" data-category="Fußball" data-points="900" data-question="Welcher Spieler erzielte das schnellste Tor der WM-Geschichte (11 Sekunden)?" data-answer="Hakan Şükür">900</div>
+<div class="cell" id="board1_Geografie_900" data-board="board1" data-category="Geografie" data-points="900" data-question="Wie heißt die am dünnsten besiedelte Region der Erde?" data-answer="Die Antarktis">900</div>
+<div class="cell" id="board1_Games_900" data-board="board1" data-category="Games" data-points="900" data-question="Welches Arcade-Spiel aus dem Jahr 1980 gilt als eines der ersten echten 3D-Videospiele?" data-answer="Battlezone">900</div>
+<div class="cell" id="board1_Wissen_900" data-board="board1" data-category="Wissen" data-points="900" data-question="Welche Kraft verursacht die Gezeiten auf der Erde hauptsächlich?" data-answer="Die Gravitation des Mondes">900</div>
+<div class="cell" id="board1_Allgemein_900" data-board="board1" data-category="Allgemein" data-points="900" data-question="Wer gilt in Europa als Erfinder des Buchdrucks mit beweglichen Lettern?" data-answer="Johannes Gutenberg">900</div>
+<div class="cell" id="board1_Fußball_1000" data-board="board1" data-category="Fußball" data-points="1000" data-question="Welche Teams spielten 1863 im ersten offiziellen Fußballspiel gegeneinander?" data-answer="Barnes FC und Richmond FC">1000</div>
+<div class="cell" id="board1_Geografie_1000" data-board="board1" data-category="Geografie" data-points="1000" data-question="Nenne vier Länder, die typischerweise zur Region Levante gezählt werden." data-answer="Zum Beispiel: Syrien, Libanon, Israel, Jordanien">1000</div>
+<div class="cell" id="board1_Games_1000" data-board="board1" data-category="Games" data-points="1000" data-question="Welches Atari-Spiel von 1979 gilt als frühes Open-World-Videospiel?" data-answer="Adventure">1000</div>
+<div class="cell" id="board1_Wissen_1000" data-board="board1" data-category="Wissen" data-points="1000" data-question="Wie nennt man das große, den ganzen Körper durchziehende Bindegewebe-Netzwerk?" data-answer="Die Faszien">1000</div>
+<div class="cell" id="board1_Allgemein_1000" data-board="board1" data-category="Allgemein" data-points="1000" data-question="Welche Frage nach dem Ursprung des Urknalls konnte auch Stephen Hawking nicht abschließend beantworten?" data-answer="Was genau den Urknall ausgelöst hat.">1000</div>
+</div>
+</div>
+
+  <div class="scoreboard">
+    <div class="player" data-player="1">
+      <div class="player-name">Spieler 1</div>
+      <div class="score" id="score-1">0</div>
+      <button class="add">+ Punkte</button>
+      <button class="sub">- Punkte</button>
+      <div class="small">Benutzt die Punkte der aktuellen Frage.</div>
+    </div>
+    <div class="player" data-player="2">
+      <div class="player-name">Spieler 2</div>
+      <div class="score" id="score-2">0</div>
+      <button class="add">+ Punkte</button>
+      <button class="sub">- Punkte</button>
+    </div>
+    <div class="player" data-player="3">
+      <div class="player-name">Spieler 3</div>
+      <div class="score" id="score-3">0</div>
+      <button class="add">+ Punkte</button>
+      <button class="sub">- Punkte</button>
+    </div>
+    <div class="player" data-player="4">
+      <div class="player-name">Spieler 4</div>
+      <div class="score" id="score-4">0</div>
+      <button class="add">+ Punkte</button>
+      <button class="sub">- Punkte</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <h2 id="modal-title"></h2>
+    <div class="question" id="modal-question"></div>
+    <div class="answer" id="modal-answer"></div>
+    <div class="modal-buttons">
+      <button class="show-answer">Antwort anzeigen</button>
+      <button class="assign" data-player="1">Punkte an Spieler 1</button>
+      <button class="assign" data-player="2">Punkte an Spieler 2</button>
+      <button class="assign" data-player="3">Punkte an Spieler 3</button>
+      <button class="assign" data-player="4">Punkte an Spieler 4</button>
+      <button class="close">Schließen</button>
+    </div>
+    <div class="small" id="modal-points"></div>
+  </div>
+</div>
+
+<script>
+let currentPoints = 0;
+let currentCell = null;
+
+// Board switch
+document.querySelectorAll('.board-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.board-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.getAttribute('data-board');
+    document.querySelectorAll('.board').forEach(b => b.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+// Cell click -> open modal
+document.querySelectorAll('.cell').forEach(cell => {
+  cell.addEventListener('click', () => {
+    currentCell = cell;
+    const cat = cell.getAttribute('data-category');
+    const pts = parseInt(cell.getAttribute('data-points'));
+    const q = cell.getAttribute('data-question');
+    const a = cell.getAttribute('data-answer');
+    currentPoints = pts;
+
+    document.getElementById('modal-title').textContent = cat + ' – ' + pts + ' Punkte';
+    document.getElementById('modal-question').textContent = q;
+    const ansEl = document.getElementById('modal-answer');
+    ansEl.textContent = 'Antwort: ' + a;
+    ansEl.style.display = 'none';
+    document.getElementById('modal-points').textContent = 'Diese Frage ist ' + pts + ' Punkte wert.';
+    document.getElementById('modal-backdrop').style.display = 'flex';
+  });
+});
+
+const backdrop = document.getElementById('modal-backdrop');
+
+backdrop.querySelector('.show-answer').addEventListener('click', () => {
+  document.getElementById('modal-answer').style.display = 'block';
+});
+
+backdrop.querySelector('.close').addEventListener('click', () => {
+  backdrop.style.display = 'none';
+  if (currentCell) {
+    currentCell.classList.add('used');
+  }
+});
+
+backdrop.querySelectorAll('.assign').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const player = btn.getAttribute('data-player');
+    const el = document.getElementById('score-' + player);
+    let val = parseInt(el.textContent) || 0;
+    val += currentPoints;
+    el.textContent = val;
+  });
+});
+
+// Scoreboard +/- buttons (manual adjust)
+document.querySelectorAll('.player').forEach(p => {
+  const playerId = p.getAttribute('data-player');
+  const scoreEl = document.getElementById('score-' + playerId);
+  p.querySelector('.add').addEventListener('click', () => {
+    let val = parseInt(scoreEl.textContent) || 0;
+    val += currentPoints;
+    scoreEl.textContent = val;
+  });
+  p.querySelector('.sub').addEventListener('click', () => {
+    let val = parseInt(scoreEl.textContent) || 0;
+    val -= currentPoints;
+    scoreEl.textContent = val;
+  });
+});
+</script>
+
+</body>
+</html>
